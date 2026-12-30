@@ -62,7 +62,7 @@ function tick(){const s=Math.max(0,(when-new Date())/1000|0);if(!s)ready=true;
  $('#soon').textContent=ready?"IT'S TIME!":'Opens on 19 February';$('#open').hidden=!ready;if(!ready)setTimeout(tick,1000)}
 let taps=0;S[1].querySelector('h1').onclick=()=>{if(++taps==5){ready=true;tick()}};
 $('#open').onclick=()=>go(3);
-const Q=[['Who is the most beautiful girl in the world?',['Butterfly','Me','Flower'],1],['Are you the Topper?',['Yes','No'],0]];
+const Q=[['What the god made cutest in the world?',['Butterfly','Me','Flower'],1],['Are you the Topper?',['Yes','No'],0]];
 function ask(n){$('#qq').textContent=Q[n][0];$('#wrong').textContent='';$('#opts').replaceChildren(...Q[n][1].map((o,i)=>{const b=document.createElement('button');b.textContent=(i+1)+'. '+o;b.onclick=()=>{
  if(i!==Q[n][2]){$('#wrong').textContent='Try again 🙈';const d=$('#opts');d.classList.add('shake');setTimeout(()=>d.classList.remove('shake'),400)}
  else if(n+1<Q.length)ask(n+1);else go(3)};return b}))}
